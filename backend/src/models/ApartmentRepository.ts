@@ -23,7 +23,7 @@ export class SqliteApartmentRepository implements ApartmentRepository {
         VALUES (?, ?, ?)
       `);
       
-      const result = stmt.run(data.display_name, data.contact_email || null, data.active ?? true);
+      const result = stmt.run(data.display_name, data.contact_email || null, data.active ? 1 : 0);
       
       if (!result.lastInsertRowid) {
         throw new Error('Failed to create apartment');
@@ -102,7 +102,7 @@ export class SqliteApartmentRepository implements ApartmentRepository {
       }
       if (data.active !== undefined) {
         updates.push('active = ?');
-        values.push(data.active);
+        values.push(data.active ? 1 : 0);
       }
 
       if (updates.length === 0) {
