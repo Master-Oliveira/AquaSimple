@@ -1,0 +1,71 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.App-header {
+  background-color: var(--surface-color);
+  box-shadow: var(--shadow);
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+}
+
+.App-header h1 {
+  margin: 0;
+  text-align: center;
+  color: var(--primary-color);
+}
+
+.App-header p {
+  margin: 0.5rem 0 0 0;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.App-main {
+  flex: 1;
+  padding: 0 1rem 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page {
+  background-color: var(--surface-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.page h2 {
+  margin-top: 0;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.page p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .App-main {
+    padding: 0 0.5rem 1rem 0.5rem;
+  }
+  
+  .page {
+    padding: 1rem;
+  }
+  
+  .App-header {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .App-header h1 {
+    font-size: 1.5rem;
+  }
+}
