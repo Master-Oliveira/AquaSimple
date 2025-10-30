@@ -101,20 +101,22 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
   const isLoading = create.loading || update.loading;
 
   return (
-    <div className="bg-white shadow sm:rounded-lg">
-      <div className="px-4 py-5 sm:p-6">
-        <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
+    <div className="card">
+      <div className="card-header">
+        <h3 className="heading-lg">
           {isEditing ? 'Edit Trimester' : 'Create New Trimester'}
         </h3>
+      </div>
 
+      <div className="card-content">
         {currentError && (
           <ErrorDisplay error={currentError} className="mb-4" />
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="year" className="block text-sm font-medium text-gray-700">
+        <form onSubmit={handleSubmit} className="form responsive-form">
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="year" className="form-label">
                 Year
               </label>
               <input
@@ -122,24 +124,24 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
                 id="year"
                 value={formData.year}
                 onChange={(e) => handleInputChange('year', parseInt(e.target.value) || '')}
-                className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.year ? 'border-red-300' : ''}`}
+                className={`form-input ${errors.year ? 'form-input-error' : ''}`}
                 min="2020"
                 required
               />
               {errors.year && (
-                <p className="mt-1 text-sm text-red-600">{errors.year}</p>
+                <div className="form-error" role="alert">{errors.year}</div>
               )}
             </div>
 
-            <div>
-              <label htmlFor="trimester_code" className="block text-sm font-medium text-gray-700">
+            <div className="form-group">
+              <label htmlFor="trimester_code" className="form-label">
                 Trimester
               </label>
               <select
                 id="trimester_code"
                 value={formData.trimester_code}
                 onChange={(e) => handleInputChange('trimester_code', e.target.value)}
-                className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                className="form-select"
                 required
               >
                 <option value="T1">T1 (Jan-Apr)</option>
@@ -149,9 +151,9 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="gas_cost" className="block text-sm font-medium text-gray-700">
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="gas_cost" className="form-label">
                 Gas Cost ($)
               </label>
               <input
@@ -160,17 +162,17 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
                 step="0.01"
                 value={formData.gas_cost}
                 onChange={(e) => handleInputChange('gas_cost', e.target.value)}
-                className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.gas_cost ? 'border-red-300' : ''}`}
+                className={`form-input ${errors.gas_cost ? 'form-input-error' : ''}`}
                 placeholder="0.00"
                 required
               />
               {errors.gas_cost && (
-                <p className="mt-1 text-sm text-red-600">{errors.gas_cost}</p>
+                <div className="form-error" role="alert">{errors.gas_cost}</div>
               )}
             </div>
 
-            <div>
-              <label htmlFor="water_heater_cost" className="block text-sm font-medium text-gray-700">
+            <div className="form-group">
+              <label htmlFor="water_heater_cost" className="form-label">
                 Water Heater Cost ($)
               </label>
               <input
@@ -179,26 +181,26 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
                 step="0.01"
                 value={formData.water_heater_cost}
                 onChange={(e) => handleInputChange('water_heater_cost', e.target.value)}
-                className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.water_heater_cost ? 'border-red-300' : ''}`}
+                className={`form-input ${errors.water_heater_cost ? 'form-input-error' : ''}`}
                 placeholder="0.00"
                 required
               />
               {errors.water_heater_cost && (
-                <p className="mt-1 text-sm text-red-600">{errors.water_heater_cost}</p>
+                <div className="form-error" role="alert">{errors.water_heater_cost}</div>
               )}
             </div>
           </div>
 
           {isEditing && (
-            <div>
-              <label htmlFor="status" className="block text-sm font-medium text-gray-700">
+            <div className="form-group">
+              <label htmlFor="status" className="form-label">
                 Status
               </label>
               <select
                 id="status"
                 value={formData.status}
                 onChange={(e) => handleInputChange('status', e.target.value)}
-                className="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                className="form-select"
               >
                 <option value="draft">Draft</option>
                 <option value="active">Active</option>
@@ -208,12 +210,12 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
             </div>
           )}
 
-          <div className="flex justify-end space-x-3 pt-4">
+          <div className="form-actions">
             {onCancel && (
               <button
                 type="button"
                 onClick={onCancel}
-                className="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                className="btn btn-secondary btn-responsive"
                 disabled={isLoading}
               >
                 Cancel
@@ -223,12 +225,19 @@ export const TrimesterForm: React.FC<TrimesterFormProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn btn-primary btn-responsive"
             >
               {isLoading ? (
                 <LoadingSpinner size="small" />
               ) : (
-                isEditing ? 'Update Trimester' : 'Create Trimester'
+                <>
+                  <span className="mobile-only">
+                    {isEditing ? 'Update' : 'Create'}
+                  </span>
+                  <span className="tablet-up">
+                    {isEditing ? 'Update Trimester' : 'Create Trimester'}
+                  </span>
+                </>
               )}
             </button>
           </div>

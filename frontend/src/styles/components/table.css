@@ -1,0 +1,762 @@
+/* Table Component Styles */
+
+/* ===== BASE TABLE ===== */
+.table-container {
+  overflow-x: auto;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-gray-200);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+/* ===== TABLE HEADER ===== */
+.table th {
+  background-color: var(--color-gray-50);
+  padding: var(--spacing-3) var(--spacing-4);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-700);
+  border-bottom: 1px solid var(--color-gray-200);
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.table th:first-child {
+  padding-left: var(--spacing-6);
+}
+
+.table th:last-child {
+  padding-right: var(--spacing-6);
+}
+
+/* ===== TABLE BODY ===== */
+.table td {
+  padding: var(--spacing-4);
+  border-bottom: 1px solid var(--color-gray-200);
+  color: var(--color-gray-900);
+  vertical-align: top;
+}
+
+.table td:first-child {
+  padding-left: var(--spacing-6);
+}
+
+.table td:last-child {
+  padding-right: var(--spacing-6);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== TABLE ROW STATES ===== */
+.table tbody tr {
+  transition: var(--transition-base);
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-gray-50);
+}
+
+.table tbody tr.table-row-selected {
+  background-color: var(--color-primary-50);
+}
+
+.table tbody tr.table-row-selected:hover {
+  background-color: var(--color-primary-100);
+}
+
+.table tbody tr.table-row-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ===== SORTABLE HEADERS ===== */
+.table-header-sortable {
+  cursor: pointer;
+  position: relative;
+  padding-right: var(--spacing-8);
+  transition: var(--transition-base);
+}
+
+.table-header-sortable:hover {
+  background-color: var(--color-gray-100);
+}
+
+.table-header-sortable::after {
+  content: '';
+  position: absolute;
+  right: var(--spacing-3);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid var(--color-gray-400);
+  opacity: 0.5;
+  transition: var(--transition-base);
+}
+
+.table-header-sortable.sort-asc::after {
+  border-bottom: 4px solid var(--color-gray-600);
+  opacity: 1;
+}
+
+.table-header-sortable.sort-desc::after {
+  border-bottom: none;
+  border-top: 4px solid var(--color-gray-600);
+  opacity: 1;
+}
+
+/* ===== TABLE VARIANTS ===== */
+.table-striped tbody tr:nth-child(even) {
+  background-color: var(--color-gray-50);
+}
+
+.table-striped tbody tr:nth-child(even):hover {
+  background-color: var(--color-gray-100);
+}
+
+.table-bordered {
+  border: 1px solid var(--color-gray-200);
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid var(--color-gray-200);
+}
+
+.table-borderless {
+  border: none;
+}
+
+.table-borderless .table-container {
+  border: none;
+  box-shadow: none;
+}
+
+.table-borderless th,
+.table-borderless td {
+  border: none;
+}
+
+.table-compact th,
+.table-compact td {
+  padding: var(--spacing-2) var(--spacing-3);
+}
+
+.table-compact th:first-child,
+.table-compact td:first-child {
+  padding-left: var(--spacing-4);
+}
+
+.table-compact th:last-child,
+.table-compact td:last-child {
+  padding-right: var(--spacing-4);
+}
+
+.table-spacious th,
+.table-spacious td {
+  padding: var(--spacing-5) var(--spacing-6);
+}
+
+.table-spacious th:first-child,
+.table-spacious td:first-child {
+  padding-left: var(--spacing-8);
+}
+
+.table-spacious th:last-child,
+.table-spacious td:last-child {
+  padding-right: var(--spacing-8);
+}
+
+/* ===== CELL ALIGNMENT ===== */
+.table-cell-center {
+  text-align: center;
+}
+
+.table-cell-right {
+  text-align: right;
+}
+
+.table-cell-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== CELL CONTENT TYPES ===== */
+.table-cell-avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.table-cell-avatar img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.table-cell-avatar-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-primary-100);
+  color: var(--color-primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  flex-shrink: 0;
+}
+
+.table-cell-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table-cell-status-success {
+  background-color: var(--color-success-100);
+  color: var(--color-success-800);
+}
+
+.table-cell-status-warning {
+  background-color: var(--color-warning-100);
+  color: var(--color-warning-800);
+}
+
+.table-cell-status-danger {
+  background-color: var(--color-danger-100);
+  color: var(--color-danger-800);
+}
+
+.table-cell-status-info {
+  background-color: var(--color-info-100);
+  color: var(--color-info-800);
+}
+
+.table-cell-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  justify-content: flex-end;
+}
+
+.table-cell-actions .btn {
+  padding: var(--spacing-1) var(--spacing-2);
+  font-size: var(--font-size-xs);
+  min-height: 28px;
+}
+
+/* ===== TABLE LOADING STATE ===== */
+.table-loading {
+  position: relative;
+}
+
+.table-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-skeleton-row td {
+  padding: var(--spacing-4);
+}
+
+.table-skeleton-cell {
+  height: 16px;
+  background-color: var(--color-gray-200);
+  border-radius: var(--border-radius-sm);
+  animation: table-skeleton-pulse 2s ease-in-out infinite;
+}
+
+@keyframes table-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ===== EMPTY STATE ===== */
+.table-empty {
+  text-align: center;
+  padding: var(--spacing-12) var(--spacing-6);
+  color: var(--color-gray-500);
+}
+
+.table-empty-icon {
+  font-size: var(--font-size-4xl);
+  color: var(--color-gray-300);
+  margin-bottom: var(--spacing-4);
+}
+
+.table-empty-message {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-2);
+}
+
+.table-empty-description {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-400);
+}
+
+/* ===== PAGINATION ===== */
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: between;
+  padding: var(--spacing-4) var(--spacing-6);
+  border-top: 1px solid var(--color-gray-200);
+  background-color: var(--color-gray-50);
+  gap: var(--spacing-4);
+}
+
+.table-pagination-info {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+}
+
+.table-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-left: auto;
+}
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+@media (max-width: 767px) {
+  .table-container {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .table {
+    font-size: var(--font-size-xs);
+  }
+  
+  .table th,
+  .table td {
+    padding: var(--spacing-2) var(--spacing-3);
+  }
+  
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: var(--spacing-4);
+  }
+  
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: var(--spacing-4);
+  }
+  
+  /* Stack table for mobile */
+  .table-mobile-stack {
+    display: block;
+  }
+  
+  .table-mobile-stack thead {
+    display: none;
+  }
+  
+  .table-mobile-stack tbody,
+  .table-mobile-stack tr,
+  .table-mobile-stack td {
+    display: block;
+  }
+  
+  .table-mobile-stack tr {
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--border-radius-md);
+    margin-bottom: var(--spacing-4);
+    padding: var(--spacing-4);
+  }
+  
+  .table-mobile-stack td {
+    border: none;
+    padding: var(--spacing-2) 0;
+    position: relative;
+    padding-left: 50%;
+  }
+  
+  .table-mobile-stack td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-gray-600);
+  }
+  
+  .table-pagination {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-3);
+  }
+  
+  .table-pagination-controls {
+    margin-left: 0;
+    justify-content: center;
+  }
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  .table-container {
+    background-color: var(--color-gray-800);
+    border-color: var(--color-gray-700);
+  }
+  
+  .table th {
+    background-color: var(--color-gray-900);
+    color: var(--color-gray-200);
+    border-color: var(--color-gray-700);
+  }
+  
+  .table td {
+    color: var(--color-gray-100);
+    border-color: var(--color-gray-700);
+  }
+  
+  .table tbody tr:hover {
+    background-color: var(--color-gray-700);
+  }
+  
+  .table tbody tr.table-row-selected {
+    background-color: var(--color-primary-900);
+  }
+  
+  .table tbody tr.table-row-selected:hover {
+    background-color: var(--color-primary-800);
+  }
+  
+  .table-striped tbody tr:nth-child(even) {
+    background-color: var(--color-gray-900);
+  }
+  
+  .table-striped tbody tr:nth-child(even):hover {
+    background-color: var(--color-gray-700);
+  }
+  
+  .table-header-sortable:hover {
+    background-color: var(--color-gray-800);
+  }
+  
+  .table-pagination {
+    background-color: var(--color-gray-900);
+    border-color: var(--color-gray-700);
+  }
+  
+  .table-pagination-info {
+    color: var(--color-gray-300);
+  }
+  
+  .table-empty {
+    color: var(--color-gray-400);
+  }
+  
+  .table-empty-icon {
+    color: var(--color-gray-600);
+  }
+  
+  .table-empty-description {
+    color: var(--color-gray-500);
+  }
+  
+  .table-skeleton-cell {
+    background-color: var(--color-gray-700);
+  }
+}
+
+/* ===== DATA TABLE ENHANCEMENTS ===== */
+
+/* Filter row styles */
+.table-filter-row {
+  background-color: var(--color-gray-25, #fafafa);
+}
+
+.table-filter-header {
+  padding: var(--spacing-2) var(--spacing-4);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.table-filter-input,
+.table-filter-select {
+  width: 100%;
+  padding: var(--spacing-2);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  background: var(--color-white);
+  transition: var(--transition-base);
+}
+
+.table-filter-input:focus,
+.table-filter-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-100);
+}
+
+.table-filter-input::placeholder {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-xs);
+}
+
+/* Checkbox header and cell styles */
+.table-checkbox-header {
+  width: 2.5rem;
+  text-align: center;
+  padding: var(--spacing-3) var(--spacing-2);
+}
+
+.table-checkbox-cell {
+  text-align: center;
+  padding: var(--spacing-3) var(--spacing-2);
+}
+
+.table-checkbox-header input[type="checkbox"],
+.table-checkbox-cell input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+/* Enhanced sortable header focus states */
+.table-header-sortable:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* Row selection and interaction enhancements */
+.table tbody tr[role="button"] {
+  cursor: pointer;
+}
+
+.table tbody tr[role="button"]:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* Compact table variant */
+.table-compact th,
+.table-compact td {
+  padding: var(--spacing-2) var(--spacing-3);
+}
+
+.table-compact {
+  font-size: var(--font-size-xs);
+}
+
+/* Sticky header */
+.table-sticky-header th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-gray-50);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Text alignment utilities */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* Data table wrapper */
+.data-table-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Enhanced loading overlay */
+.table-loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-white);
+  padding: 2rem;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Enhanced pagination styles */
+.table-pagination-size {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+}
+
+.table-pagination-size-select {
+  padding: var(--spacing-1) var(--spacing-2);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  background: var(--color-white);
+}
+
+.table-pagination-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.table-pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.table-pagination-btn {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--color-gray-300);
+  background: var(--color-white);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: var(--transition-base);
+  min-width: 2.5rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.table-pagination-btn:hover:not(:disabled) {
+  background: var(--color-gray-50);
+  border-color: var(--color-gray-400);
+}
+
+.table-pagination-btn:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.table-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--color-gray-100);
+  color: var(--color-gray-400);
+}
+
+.table-pagination-btn--active {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.table-pagination-btn--active:hover {
+  background: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+}
+
+.table-pagination-btn--dots {
+  border: none;
+  background: transparent;
+  cursor: default;
+  color: var(--color-gray-500);
+}
+
+.table-pagination-btn--dots:hover {
+  background: transparent;
+  border: none;
+}
+
+.table-pagination-btn--prev,
+.table-pagination-btn--next {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Dark mode enhancements for new features */
+@media (prefers-color-scheme: dark) {
+  .table-filter-row {
+    background-color: var(--color-gray-800);
+  }
+  
+  .table-filter-input,
+  .table-filter-select {
+    background: var(--color-gray-700);
+    border-color: var(--color-gray-600);
+    color: var(--color-gray-100);
+  }
+  
+  .table-filter-input:focus,
+  .table-filter-select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-800);
+  }
+  
+  .table-filter-input::placeholder {
+    color: var(--color-gray-400);
+  }
+  
+  .table-sticky-header th {
+    background-color: var(--color-gray-900);
+  }
+  
+  .table-loading-overlay {
+    background: var(--color-gray-800);
+    color: var(--color-gray-100);
+  }
+  
+  .table-pagination-size {
+    color: var(--color-gray-300);
+  }
+  
+  .table-pagination-size-select {
+    background: var(--color-gray-700);
+    border-color: var(--color-gray-600);
+    color: var(--color-gray-100);
+  }
+  
+  .table-pagination-btn {
+    background: var(--color-gray-700);
+    border-color: var(--color-gray-600);
+    color: var(--color-gray-200);
+  }
+  
+  .table-pagination-btn:hover:not(:disabled) {
+    background: var(--color-gray-600);
+    border-color: var(--color-gray-500);
+  }
+  
+  .table-pagination-btn:disabled {
+    background: var(--color-gray-800);
+    color: var(--color-gray-500);
+  }
+}

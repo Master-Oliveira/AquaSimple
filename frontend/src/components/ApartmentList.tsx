@@ -68,105 +68,181 @@ export const ApartmentList: React.FC<ApartmentListProps> = ({
   };
 
   return (
-    <div className="bg-white shadow overflow-hidden sm:rounded-md">
-      <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
-        <div>
-          <h3 className="text-lg leading-6 font-medium text-gray-900">
-            Apartments
-          </h3>
-          <p className="mt-1 max-w-2xl text-sm text-gray-500">
-            {apartments.length} apartment{apartments.length !== 1 ? 's' : ''} registered
-          </p>
-        </div>
-        
-        {onCreateNew && (
-          <button
-            onClick={onCreateNew}
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-          >
-            Add Apartment
-          </button>
-        )}
-      </div>
-
-      <ul className="divide-y divide-gray-200">
-        {apartments.map((apartment: Apartment) => (
-          <li key={apartment.id} className="px-4 py-4 sm:px-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <div className="flex-shrink-0">
-                  <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                    <span className="text-sm font-medium text-blue-800">
-                      {apartment.id}
-                    </span>
-                  </div>
-                </div>
-                <div className="ml-4">
-                  <div className="flex items-center">
-                    <p className="text-sm font-medium text-gray-900">
-                      {apartment.display_name}
-                    </p>
-                    <span className={`ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                      apartment.active 
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-red-100 text-red-800'
-                    }`}>
-                      {apartment.active ? 'Active' : 'Inactive'}
-                    </span>
-                  </div>
-                  <p className="text-sm text-gray-500">
-                    Email: {apartment.contact_email || 'Not provided'}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center space-x-2">
-                {onViewMeterReadings && (
-                  <button
-                    onClick={() => onViewMeterReadings(apartment)}
-                    className="inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                  >
-                    Meter Readings
-                  </button>
-                )}
-                
-                {onEdit && (
-                  <button
-                    onClick={() => onEdit(apartment)}
-                    className="inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                  >
-                    Edit
-                  </button>
-                )}
-
-                <button
-                  onClick={() => handleDelete(apartment)}
-                  disabled={deletingId === apartment.id}
-                  className="inline-flex items-center px-3 py-1 border border-red-300 shadow-sm text-sm leading-4 font-medium rounded-md text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {deletingId === apartment.id ? (
-                    <LoadingSpinner size="small" />
-                  ) : (
-                    'Delete'
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-2">
-              <p className="flex items-center text-sm text-gray-500">
-                Created: {formatDate(apartment.created_at)}
+    <div className="container py-6">
+      <div className="card">
+        <div className="card-header">
+          <div className="card-header-content">
+            <div>
+              <h1 className="card-title">Apartments</h1>
+              <p className="card-subtitle">
+                {apartments.length} apartment{apartments.length !== 1 ? 's' : ''} registered
               </p>
             </div>
-          </li>
-        ))}
-      </ul>
-
-      {remove.error && (
-        <div className="px-4 py-3 border-t border-gray-200">
-          <ErrorDisplay error={remove.error} />
+            
+            {onCreateNew && (
+              <div className="card-header-actions">
+                <button
+                  onClick={onCreateNew}
+                  className="btn btn-primary btn-mobile-full"
+                >
+                  <span className="mobile-only">Add</span>
+                  <span className="tablet-only desktop-only">Add Apartment</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      )}
+
+        <div className="card-body p-0">
+          <div className="grid gap-4 p-6 tablet-only desktop-only">
+            {apartments.map((apartment: Apartment) => (
+              <div key={apartment.id} className="card card-borderless">
+                <div className="card-body">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                      <div className="card-icon">
+                        {apartment.id}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <h3 className="text-heading-sm font-semibold text-content-primary">
+                            {apartment.display_name}
+                          </h3>
+                          <span className={`table-cell-status ${
+                            apartment.active 
+                              ? 'table-cell-status-success'
+                              : 'table-cell-status-danger'
+                          }`}>
+                            {apartment.active ? 'Active' : 'Inactive'}
+                          </span>
+                        </div>
+                        <p className="text-body-sm text-content-secondary">
+                          Email: {apartment.contact_email || 'Not provided'}
+                        </p>
+                        <p className="text-caption text-content-tertiary mt-1">
+                          Created: {formatDate(apartment.created_at)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {onViewMeterReadings && (
+                        <button
+                          onClick={() => onViewMeterReadings(apartment)}
+                          className="btn btn-secondary btn-sm"
+                        >
+                          Readings
+                        </button>
+                      )}
+                      
+                      {onEdit && (
+                        <button
+                          onClick={() => onEdit(apartment)}
+                          className="btn btn-outline btn-sm"
+                        >
+                          Edit
+                        </button>
+                      )}
+
+                      <button
+                        onClick={() => handleDelete(apartment)}
+                        disabled={deletingId === apartment.id}
+                        className="btn btn-danger btn-sm"
+                      >
+                        {deletingId === apartment.id ? (
+                          <LoadingSpinner size="small" />
+                        ) : (
+                          'Delete'
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile card layout */}
+          <div className="mobile-only">
+            <div className="grid gap-3 p-4">
+              {apartments.map((apartment: Apartment) => (
+                <div key={apartment.id} className="card card-compact">
+                  <div className="card-body">
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="avatar avatar-sm bg-primary-100 text-primary">
+                          {apartment.id}
+                        </div>
+                        <div>
+                          <h3 className="text-heading-sm font-semibold text-content-primary">
+                            {apartment.display_name}
+                          </h3>
+                          <span className={`table-cell-status ${
+                            apartment.active 
+                              ? 'table-cell-status-success'
+                              : 'table-cell-status-danger'
+                          }`}>
+                            {apartment.active ? 'Active' : 'Inactive'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2 mb-4">
+                      <p className="text-body-sm text-content-secondary">
+                        <span className="font-medium">Email:</span> {apartment.contact_email || 'Not provided'}
+                      </p>
+                      <p className="text-caption text-content-tertiary">
+                        <span className="font-medium">Created:</span> {formatDate(apartment.created_at)}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      {onViewMeterReadings && (
+                        <button
+                          onClick={() => onViewMeterReadings(apartment)}
+                          className="btn btn-secondary w-full"
+                        >
+                          View Meter Readings
+                        </button>
+                      )}
+                      
+                      <div className="flex gap-2">
+                        {onEdit && (
+                          <button
+                            onClick={() => onEdit(apartment)}
+                            className="btn btn-outline flex-1"
+                          >
+                            Edit
+                          </button>
+                        )}
+
+                        <button
+                          onClick={() => handleDelete(apartment)}
+                          disabled={deletingId === apartment.id}
+                          className="btn btn-danger flex-1"
+                        >
+                          {deletingId === apartment.id ? (
+                            <LoadingSpinner size="small" />
+                          ) : (
+                            'Delete'
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {remove.error && (
+          <div className="card-footer">
+            <ErrorDisplay error={remove.error} />
+          </div>
+        )}
+      </div>
     </div>
   );
 };

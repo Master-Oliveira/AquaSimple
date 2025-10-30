@@ -1,0 +1,744 @@
+/* ==========================================================================
+   MODERN CARD COMPONENT SYSTEM
+   ========================================================================== */
+
+/*
+ * Comprehensive card system with multiple variants, proper shadows,
+ * hover states, content organization, media support, and responsive design.
+ */
+
+/* ==========================================================================
+   BASE CARD STYLES
+   ========================================================================== */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-all);
+  overflow: hidden;
+  word-wrap: break-word;
+  min-width: 0; /* Prevent flex item overflow */
+}
+
+.card-header {
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--gray-200);
+  background-color: var(--gray-50);
+}
+
+.card-body {
+  padding: var(--space-6);
+  flex: 1;
+}
+
+.card-footer {
+  padding: var(--space-6);
+  border-top: 1px solid var(--gray-200);
+  background-color: var(--gray-50);
+  margin-top: auto;
+}
+
+.card-title {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  color: var(--gray-900);
+}
+
+.card-subtitle {
+  margin: 0 0 var(--space-4) 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.card-description {
+  margin: 0;
+  color: var(--gray-700);
+  line-height: var(--leading-relaxed);
+}
+
+.card-text {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--gray-700);
+  line-height: var(--leading-relaxed);
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   CARD VARIANTS
+   ========================================================================== */
+
+/* Default Card (already defined above) */
+
+/* Outlined Card */
+.card--outlined {
+  border: 2px solid var(--gray-300);
+  box-shadow: none;
+  background-color: var(--white);
+}
+
+.card--outlined:hover {
+  border-color: var(--primary-400);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Elevated Card */
+.card--elevated {
+  border: none;
+  box-shadow: var(--shadow-lg);
+  background-color: var(--white);
+}
+
+.card--elevated:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-2px);
+}
+
+/* Flat Card */
+.card--flat {
+  border: none;
+  box-shadow: none;
+  background-color: var(--gray-50);
+}
+
+.card--flat:hover {
+  background-color: var(--gray-100);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Interactive Card */
+.card--interactive {
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  transition: var(--transition-all);
+}
+
+.card--interactive:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+  border-color: var(--primary-300);
+}
+
+.card--interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.card--interactive:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+/* Gradient Card */
+.card--gradient {
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+  border: none;
+  color: var(--white);
+}
+
+.card--gradient .card-title {
+  color: var(--white);
+}
+
+.card--gradient .card-description,
+.card--gradient .card-text {
+  color: var(--primary-100);
+}
+
+.card--gradient .card-header,
+.card--gradient .card-footer {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Glass Card */
+.card--glass {
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-lg);
+}
+
+.card--glass:hover {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ==========================================================================
+   CARD SIZES
+   ========================================================================== */
+
+.card--compact .card-header,
+.card--compact .card-body,
+.card--compact .card-footer {
+  padding: var(--space-4);
+}
+
+.card--comfortable .card-header,
+.card--comfortable .card-body,
+.card--comfortable .card-footer {
+  padding: var(--space-8);
+}
+
+.card--spacious .card-header,
+.card--spacious .card-body,
+.card--spacious .card-footer {
+  padding: var(--space-10);
+}
+
+/* ==========================================================================
+   CARD STATES
+   ========================================================================== */
+
+.card--loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.card--loading .card-body {
+  position: relative;
+}
+
+.card--loading .card-body::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid var(--gray-300);
+  border-top-color: var(--primary-500);
+  border-radius: 50%;
+  animation: var(--animate-spin);
+}
+
+.card--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.card--success {
+  border-left: 4px solid var(--success-500);
+}
+
+.card--warning {
+  border-left: 4px solid var(--warning-500);
+}
+
+.card--error {
+  border-left: 4px solid var(--error-500);
+}
+
+.card--info {
+  border-left: 4px solid var(--info-500);
+}
+
+/* ==========================================================================
+   CARD MEDIA
+   ========================================================================== */
+
+.card-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-media img,
+.card-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.card-media--top {
+  order: -1;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.card-media--bottom {
+  order: 1;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.card-media--full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.card-media--full + .card-header,
+.card-media--full + .card-body {
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* Media aspect ratios */
+.card-media--16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.card-media--4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.card-media--1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.card-media--3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+/* ==========================================================================
+   CARD ACTIONS
+   ========================================================================== */
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--gray-200);
+  background-color: var(--gray-50);
+}
+
+.card-actions--end {
+  justify-content: flex-end;
+}
+
+.card-actions--start {
+  justify-content: flex-start;
+}
+
+.card-actions--center {
+  justify-content: center;
+}
+
+.card-actions--between {
+  justify-content: space-between;
+}
+
+.card-actions--vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.card-actions--vertical .btn {
+  width: 100%;
+}
+
+/* ==========================================================================
+   CARD CONTENT UTILITIES
+   ========================================================================== */
+
+.card-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 2px solid var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-avatar--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.card-avatar--lg {
+  width: 64px;
+  height: 64px;
+}
+
+.card-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--primary-500);
+  color: var(--white);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.card-badge--success {
+  background-color: var(--success-500);
+}
+
+.card-badge--warning {
+  background-color: var(--warning-500);
+}
+
+.card-badge--error {
+  background-color: var(--error-500);
+}
+
+.card-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--gray-600);
+  flex-shrink: 0;
+}
+
+.card-icon--primary {
+  color: var(--primary-500);
+}
+
+.card-icon--success {
+  color: var(--success-500);
+}
+
+.card-icon--warning {
+  color: var(--warning-500);
+}
+
+.card-icon--error {
+  color: var(--error-500);
+}
+
+/* ==========================================================================
+   CARD LAYOUTS
+   ========================================================================== */
+
+/* Horizontal Card */
+.card--horizontal {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.card--horizontal .card-media {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.card--horizontal .card-media--top {
+  order: 0;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.card--horizontal .card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Overlay Card */
+.card--overlay {
+  position: relative;
+  color: var(--white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.card--overlay .card-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.card--overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  z-index: -1;
+  border-radius: var(--radius-lg);
+}
+
+/* Compact Card */
+.card--compact-layout {
+  max-height: 120px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.card--compact-layout .card-media {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  margin: var(--space-4);
+}
+
+.card--compact-layout .card-body {
+  padding: var(--space-4);
+}
+
+/* ==========================================================================
+   CARD COLLECTIONS
+   ========================================================================== */
+
+.card-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card-grid--tight {
+  gap: var(--space-4);
+}
+
+.card-grid--loose {
+  gap: var(--space-8);
+}
+
+.card-grid--2-col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.card-grid--3-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card-grid--4-col {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.card-list .card {
+  flex-direction: row;
+  align-items: center;
+  max-height: 120px;
+}
+
+/* ==========================================================================
+   RESPONSIVE CARD BEHAVIOR
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .card-grid--2-col,
+  .card-grid--3-col,
+  .card-grid--4-col {
+    grid-template-columns: 1fr;
+  }
+  
+  .card--horizontal {
+    flex-direction: column;
+  }
+  
+  .card--horizontal .card-media {
+    width: 100%;
+    height: 200px;
+  }
+  
+  .card--horizontal .card-media--top {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  
+  .card--compact-layout {
+    max-height: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .card--compact-layout .card-media {
+    width: 100%;
+    height: 150px;
+    margin: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+  
+  .card-actions .btn {
+    width: 100%;
+  }
+  
+  .card-actions--between {
+    justify-content: stretch;
+  }
+}
+
+/* ==========================================================================
+   CARD ACCESSIBILITY
+   ========================================================================== */
+
+.card:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.card[role="button"]:focus-visible,
+.card--interactive:focus-visible {
+  box-shadow: var(--shadow-md), 0 0 0 3px var(--focus-ring-color);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    border: 2px solid;
+  }
+  
+  .card--outlined {
+    border-width: 3px;
+  }
+  
+  .card--elevated,
+  .card--flat {
+    border: 2px solid;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card--interactive,
+  .card--elevated {
+    transition: none;
+  }
+  
+  .card--interactive:hover,
+  .card--elevated:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   DARK THEME SUPPORT
+   ========================================================================== */
+
+[data-theme="dark"] .card {
+  background-color: var(--gray-800);
+  border-color: var(--gray-700);
+  color: var(--gray-100);
+}
+
+[data-theme="dark"] .card-header,
+[data-theme="dark"] .card-footer,
+[data-theme="dark"] .card-actions {
+  background-color: var(--gray-900);
+  border-color: var(--gray-700);
+}
+
+[data-theme="dark"] .card-title {
+  color: var(--gray-100);
+}
+
+[data-theme="dark"] .card-description,
+[data-theme="dark"] .card-text {
+  color: var(--gray-300);
+}
+
+[data-theme="dark"] .card--flat {
+  background-color: var(--gray-900);
+}
+
+[data-theme="dark"] .card--flat:hover {
+  background-color: var(--gray-800);
+}
+
+[data-theme="dark"] .card--glass {
+  background: rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .card--glass:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   CARD UTILITIES
+   ========================================================================== */
+
+/* Spacing utilities for card content */
+.card-spacing-tight > * + * {
+  margin-top: var(--space-2);
+}
+
+.card-spacing-normal > * + * {
+  margin-top: var(--space-4);
+}
+
+.card-spacing-loose > * + * {
+  margin-top: var(--space-6);
+}
+
+/* Text alignment */
+.card-text-center {
+  text-align: center;
+}
+
+.card-text-left {
+  text-align: left;
+}
+
+.card-text-right {
+  text-align: right;
+}
+
+/* Content alignment */
+.card-content-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.card-content-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card-content-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}

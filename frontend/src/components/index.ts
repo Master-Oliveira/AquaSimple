@@ -1,6 +1,12 @@
 // Common components
 export { LoadingSpinner, ErrorDisplay, EmptyState } from './common';
 
+// Enhanced loading components
+export * from './LoadingComponents';
+
+// Test components
+export { default as ResponsiveTest } from './ResponsiveTest';
+
 // Trimester components
 export { TrimesterList } from './TrimesterList';
 export { TrimesterForm } from './TrimesterForm';

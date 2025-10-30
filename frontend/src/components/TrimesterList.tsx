@@ -38,15 +38,15 @@ export const TrimesterList: React.FC<TrimesterListProps> = ({
   };
 
   const getStatusBadge = (status: string) => {
-    const statusStyles = {
-      draft: 'bg-gray-100 text-gray-800',
-      active: 'bg-green-100 text-green-800',
-      finalized: 'bg-blue-100 text-blue-800',
-      archived: 'bg-yellow-100 text-yellow-800',
+    const statusMap = {
+      draft: 'table-cell-status table-cell-status-warning',
+      active: 'table-cell-status table-cell-status-success',
+      finalized: 'table-cell-status table-cell-status-info',
+      archived: 'table-cell-status table-cell-status-secondary',
     };
 
     return (
-      <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${statusStyles[status as keyof typeof statusStyles] || statusStyles.draft}`}>
+      <span className={statusMap[status as keyof typeof statusMap] || statusMap.draft}>
         {status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
     );
@@ -77,84 +77,143 @@ export const TrimesterList: React.FC<TrimesterListProps> = ({
   }
 
   return (
-    <div className="bg-white shadow overflow-hidden sm:rounded-md">
-      <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
-        <div>
-          <h3 className="text-lg leading-6 font-medium text-gray-900">
+    <div className="card">
+      <div className="responsive-header">
+        <div className="header-content">
+          <h3 className="heading-lg">
             Trimesters
           </h3>
-          <p className="mt-1 max-w-2xl text-sm text-gray-500">
+          <p className="text-content-secondary">
             Manage trimester periods and associated costs.
           </p>
         </div>
         {onCreateTrimester && (
-          <button
-            type="button"
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            onClick={onCreateTrimester}
-          >
-            Add Trimester
-          </button>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="btn btn-primary btn-responsive"
+              onClick={onCreateTrimester}
+            >
+              <span className="mobile-only">Add</span>
+              <span className="tablet-up">Add Trimester</span>
+            </button>
+          </div>
         )}
       </div>
       
-      <ul className="divide-y divide-gray-200">
+      {/* Mobile-first responsive layout */}
+      <div className="responsive-grid responsive-gap">
         {trimesters.map((trimester) => (
-          <li key={trimester.id}>
-            <div className="px-4 py-4 flex items-center justify-between">
-              <div className="flex items-center">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center space-x-3">
-                    <p className="text-sm font-medium text-gray-900 truncate">
-                      {trimester.year} {trimester.trimester_code}
-                    </p>
+          <div key={trimester.id} className="trimester-card">
+            {/* Mobile card layout */}
+            <div className="mobile-only">
+              <div className="card-compact">
+                <div className="card-header">
+                  <div className="card-title">
+                    <span className="heading-md">{trimester.year} {trimester.trimester_code}</span>
                     {getStatusBadge(trimester.status)}
                   </div>
-                  <div className="mt-2 flex items-center text-sm text-gray-500 space-x-4">
-                    <span>
-                      Gas: {formatCurrency(trimester.gas_cost)}
-                    </span>
-                    <span>
-                      Water Heater: {formatCurrency(trimester.water_heater_cost)}
-                    </span>
-                    <span>
-                      Total: {formatCurrency((parseFloat(trimester.gas_cost) + parseFloat(trimester.water_heater_cost)).toString())}
+                  <div className="card-actions">
+                    {onEditTrimester && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onEditTrimester(trimester)}
+                        aria-label={`Edit ${trimester.year} ${trimester.trimester_code}`}
+                      >
+                        Edit
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      disabled={deletingId === trimester.id}
+                      className="btn btn-danger btn-sm"
+                      onClick={() => handleDelete(trimester)}
+                      aria-label={`Delete ${trimester.year} ${trimester.trimester_code}`}
+                    >
+                      {deletingId === trimester.id ? (
+                        <LoadingSpinner size="small" />
+                      ) : (
+                        'Delete'
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="card-content">
+                  <div className="cost-summary">
+                    <div className="cost-item">
+                      <span className="cost-label">Gas:</span>
+                      <span className="cost-value">{formatCurrency(trimester.gas_cost)}</span>
+                    </div>
+                    <div className="cost-item">
+                      <span className="cost-label">Water Heater:</span>
+                      <span className="cost-value">{formatCurrency(trimester.water_heater_cost)}</span>
+                    </div>
+                    <div className="cost-item cost-total">
+                      <span className="cost-label">Total:</span>
+                      <span className="cost-value">{formatCurrency((parseFloat(trimester.gas_cost) + parseFloat(trimester.water_heater_cost)).toString())}</span>
+                    </div>
+                  </div>
+                  <div className="card-meta">
+                    <span className="text-content-secondary text-body-sm">
+                      Created: {new Date(trimester.created_at).toLocaleDateString()}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-gray-400">
-                    Created: {new Date(trimester.created_at).toLocaleDateString()}
-                  </p>
                 </div>
               </div>
-              
-              <div className="flex items-center space-x-2">
-                {onEditTrimester && (
-                  <button
-                    type="button"
-                    className="inline-flex items-center px-3 py-1 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                    onClick={() => onEditTrimester(trimester)}
-                  >
-                    Edit
-                  </button>
-                )}
-                
-                <button
-                  type="button"
-                  disabled={deletingId === trimester.id}
-                  className="inline-flex items-center px-3 py-1 border border-transparent text-sm leading-4 font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed"
-                  onClick={() => handleDelete(trimester)}
-                >
-                  {deletingId === trimester.id ? (
-                    <LoadingSpinner size="small" />
-                  ) : (
-                    'Delete'
-                  )}
-                </button>
+            </div>
+
+            {/* Tablet+ table layout */}
+            <div className="tablet-up">
+              <div className="table-row">
+                <div className="table-cell">
+                  <div className="cell-content">
+                    <div className="cell-title">
+                      <span className="heading-sm">{trimester.year} {trimester.trimester_code}</span>
+                      {getStatusBadge(trimester.status)}
+                    </div>
+                    <div className="cell-subtitle text-content-secondary">
+                      Created: {new Date(trimester.created_at).toLocaleDateString()}
+                    </div>
+                  </div>
+                </div>
+                <div className="table-cell">
+                  <div className="cost-grid">
+                    <span className="text-body-sm text-content-secondary">Gas: {formatCurrency(trimester.gas_cost)}</span>
+                    <span className="text-body-sm text-content-secondary">Water: {formatCurrency(trimester.water_heater_cost)}</span>
+                    <span className="text-heading-sm">Total: {formatCurrency((parseFloat(trimester.gas_cost) + parseFloat(trimester.water_heater_cost)).toString())}</span>
+                  </div>
+                </div>
+                <div className="table-cell">
+                  <div className="table-actions">
+                    {onEditTrimester && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onEditTrimester(trimester)}
+                      >
+                        Edit
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      disabled={deletingId === trimester.id}
+                      className="btn btn-danger btn-sm"
+                      onClick={() => handleDelete(trimester)}
+                    >
+                      {deletingId === trimester.id ? (
+                        <LoadingSpinner size="small" />
+                      ) : (
+                        'Delete'
+                      )}
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
       
       {remove.error && (
         <div className="px-4 py-3">

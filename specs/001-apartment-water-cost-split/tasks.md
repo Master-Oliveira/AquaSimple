@@ -188,6 +188,37 @@ description: "Task list for Apartment Hot Water Cost Allocation feature"
 
 ---
 
+## Phase 4: Modern Visual Design System (Priority: UX Enhancement)
+
+**Goal**: Implement modern, responsive visual design system with comprehensive component library.
+**Independent Test**: Visual components render correctly with proper styling, interactions, and accessibility.
+
+### Tests for Visual Design System (REQUIRED) ⚠️
+
+- [x] T105 [P] [VDS] Implement form styling tests tests/visual/form-styling.test.tsx (21 passing tests)
+- [x] T106 [P] [VDS] Implement loading states tests tests/visual/loading-states.test.tsx (36 passing tests)
+- [x] T107 [VDS] Implement data table tests tests/visual/data-table.test.tsx (comprehensive test suite)
+
+### Implementation for Visual Design System
+
+- [x] T108 [P] [VDS] Create enhanced form styling system frontend/src/styles/components/form.css
+- [x] T109 [P] [VDS] Implement floating label components frontend/src/components/common.tsx
+- [x] T110 [VDS] Create form validation visual feedback frontend/src/styles/components/form.css
+- [x] T111 [P] [VDS] Implement loading components system frontend/src/components/LoadingComponents.tsx
+- [x] T112 [VDS] Create skeleton screens and shimmer effects frontend/src/styles/components/loading.css
+- [x] T113 [P] [VDS] Implement progress indicators and spinners frontend/src/components/LoadingComponents.tsx
+- [x] T114 [VDS] Create comprehensive data table component frontend/src/components/DataTable.tsx
+- [x] T115 [P] [VDS] Implement table filtering and sorting frontend/src/components/DataTable.tsx
+- [x] T116 [VDS] Create responsive table layouts frontend/src/styles/components/table.css
+- [ ] T117 [P] [VDS] Implement WCAG compliance validation tests/visual/accessibility.test.tsx
+- [ ] T118 [VDS] Create component documentation frontend/src/components/README.md
+- [ ] T119 [P] [VDS] Implement dark mode support frontend/src/styles/themes/dark.css
+- [ ] T120 [VDS] Create visual regression tests tests/visual/screenshots/
+
+**Checkpoint**: Modern Visual Design System complete with comprehensive component library
+
+---
+
 ## Phase N: Polish & Cross-Cutting Concerns
 
 **Purpose**: Improvements that affect multiple user stories

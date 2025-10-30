@@ -105,36 +105,39 @@ export const MeterReadingEntry: React.FC<MeterReadingEntryProps> = ({
   const selectedApartment = apartments?.find(apt => apt.id === parseInt(formData.apartment_id.toString()));
 
   return (
-    <div className="bg-white shadow sm:rounded-lg">
-      <div className="px-4 py-5 sm:p-6">
-        <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
+    <div className="card">
+      <div className="card-header">
+        <h3 className="heading-lg">
           {isEditing ? 'Edit Meter Reading' : 'Enter Meter Reading'}
         </h3>
+      </div>
 
-        <div className="mb-4 p-4 bg-blue-50 rounded-md">
-          <p className="text-sm text-blue-900">
-            <strong>Trimester:</strong> {trimester.year} {trimester.trimester_code}
-          </p>
-          <p className="text-sm text-blue-700 mt-1">
+      <div className="card-content">
+        <div className="info-panel">
+          <div className="info-item">
+            <span className="info-label">Trimester:</span>
+            <span className="info-value">{trimester.year} {trimester.trimester_code}</span>
+          </div>
+          <div className="info-description">
             Enter the water meter reading for the selected apartment
-          </p>
+          </div>
         </div>
 
         {currentError && (
           <ErrorDisplay error={currentError} className="mb-4" />
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="form responsive-form">
           {!apartment && (
-            <div>
-              <label htmlFor="apartment_id" className="block text-sm font-medium text-gray-700">
-                Apartment *
+            <div className="form-group">
+              <label htmlFor="apartment_id" className="form-label required">
+                Apartment
               </label>
               <select
                 id="apartment_id"
                 value={formData.apartment_id}
                 onChange={(e) => handleInputChange('apartment_id', e.target.value)}
-                className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.apartment_id ? 'border-red-300' : ''}`}
+                className={`form-select ${errors.apartment_id ? 'form-input-error' : ''}`}
                 disabled={isEditing}
                 required
               >
@@ -146,27 +149,29 @@ export const MeterReadingEntry: React.FC<MeterReadingEntryProps> = ({
                 ))}
               </select>
               {errors.apartment_id && (
-                <p className="mt-1 text-sm text-red-600">{errors.apartment_id}</p>
+                <div className="form-error" role="alert">{errors.apartment_id}</div>
               )}
             </div>
           )}
 
           {(apartment || selectedApartment) && (
-            <div className="p-3 bg-gray-50 rounded-md">
-              <p className="text-sm font-medium text-gray-900">
-                Recording for: {apartment?.display_name || selectedApartment?.display_name}
-              </p>
+            <div className="info-panel info-panel-secondary">
+              <div className="info-item">
+                <span className="info-label">Recording for:</span>
+                <span className="info-value">{apartment?.display_name || selectedApartment?.display_name}</span>
+              </div>
               {(apartment?.contact_email || selectedApartment?.contact_email) && (
-                <p className="text-sm text-gray-600">
-                  Contact: {apartment?.contact_email || selectedApartment?.contact_email}
-                </p>
+                <div className="info-item">
+                  <span className="info-label">Contact:</span>
+                  <span className="info-value">{apartment?.contact_email || selectedApartment?.contact_email}</span>
+                </div>
               )}
             </div>
           )}
 
-          <div>
-            <label htmlFor="reading_value" className="block text-sm font-medium text-gray-700">
-              Meter Reading *
+          <div className="form-group">
+            <label htmlFor="reading_value" className="form-label required">
+              Meter Reading
             </label>
             <input
               type="number"
@@ -174,46 +179,46 @@ export const MeterReadingEntry: React.FC<MeterReadingEntryProps> = ({
               step="0.001"
               value={formData.reading_value}
               onChange={(e) => handleInputChange('reading_value', e.target.value)}
-              className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.reading_value ? 'border-red-300' : ''}`}
+              className={`form-input ${errors.reading_value ? 'form-input-error' : ''}`}
               placeholder="e.g., 1234.567"
               required
             />
             {errors.reading_value && (
-              <p className="mt-1 text-sm text-red-600">{errors.reading_value}</p>
+              <div className="form-error" role="alert">{errors.reading_value}</div>
             )}
-            <p className="mt-1 text-sm text-gray-500">
+            <div className="form-help">
               Enter the current water meter reading (up to 3 decimal places)
-            </p>
+            </div>
           </div>
 
-          <div>
-            <label htmlFor="entered_by" className="block text-sm font-medium text-gray-700">
-              Entered By *
+          <div className="form-group">
+            <label htmlFor="entered_by" className="form-label required">
+              Entered By
             </label>
             <input
               type="text"
               id="entered_by"
               value={formData.entered_by}
               onChange={(e) => handleInputChange('entered_by', e.target.value)}
-              className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.entered_by ? 'border-red-300' : ''}`}
+              className={`form-input ${errors.entered_by ? 'form-input-error' : ''}`}
               placeholder="Your name or initials"
               maxLength={100}
               required
             />
             {errors.entered_by && (
-              <p className="mt-1 text-sm text-red-600">{errors.entered_by}</p>
+              <div className="form-error" role="alert">{errors.entered_by}</div>
             )}
-            <p className="mt-1 text-sm text-gray-500">
+            <div className="form-help">
               Name or initials of the person recording this reading
-            </p>
+            </div>
           </div>
 
-          <div className="flex justify-end space-x-3 pt-4">
+          <div className="form-actions">
             {onCancel && (
               <button
                 type="button"
                 onClick={onCancel}
-                className="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                className="btn btn-secondary btn-responsive"
                 disabled={isLoading}
               >
                 Cancel
@@ -223,12 +228,19 @@ export const MeterReadingEntry: React.FC<MeterReadingEntryProps> = ({
             <button
               type="submit"
               disabled={isLoading}
-              className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn btn-primary btn-responsive"
             >
               {isLoading ? (
                 <LoadingSpinner size="small" />
               ) : (
-                isEditing ? 'Update Reading' : 'Save Reading'
+                <>
+                  <span className="mobile-only">
+                    {isEditing ? 'Update' : 'Save'}
+                  </span>
+                  <span className="tablet-up">
+                    {isEditing ? 'Update Reading' : 'Save Reading'}
+                  </span>
+                </>
               )}
             </button>
           </div>

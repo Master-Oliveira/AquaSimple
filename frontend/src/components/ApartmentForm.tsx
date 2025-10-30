@@ -99,88 +99,117 @@ export const ApartmentForm: React.FC<ApartmentFormProps> = ({
   const isLoading = create.loading || update.loading;
 
   return (
-    <div className="bg-white shadow sm:rounded-lg">
-      <div className="px-4 py-5 sm:p-6">
-        <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">
-          {isEditing ? 'Edit Apartment' : 'Add New Apartment'}
-        </h3>
+    <div className="container py-6">
+      <div className="card">
+        <div className="card-header">
+          <h1 className="card-title">
+            {isEditing ? 'Edit Apartment' : 'Add New Apartment'}
+          </h1>
+        </div>
 
-        {currentError && (
-          <ErrorDisplay error={currentError} className="mb-4" />
-        )}
+        <div className="card-body">
+          {currentError && (
+            <div className="mb-6">
+              <ErrorDisplay error={currentError} />
+            </div>
+          )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="display_name" className="block text-sm font-medium text-gray-700">
-              Display Name *
-            </label>
-            <input
-              type="text"
-              id="display_name"
-              value={formData.display_name}
-              onChange={(e) => handleInputChange('display_name', e.target.value)}
-              className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.display_name ? 'border-red-300' : ''}`}
-              placeholder="e.g., Apartment 1A, Unit 205, etc."
-              maxLength={100}
-              required
-            />
-            {errors.display_name && (
-              <p className="mt-1 text-sm text-red-600">{errors.display_name}</p>
-            )}
-          </div>
+          <form id="apartment-form" onSubmit={handleSubmit} className="form">
+            <div className="form-group">
+              <label className="form-label form-label-required" htmlFor="display_name">
+                Display Name
+              </label>
+              <input
+                type="text"
+                id="display_name"
+                value={formData.display_name}
+                onChange={(e) => handleInputChange('display_name', e.target.value)}
+                className={`form-input ${errors.display_name ? 'form-group-error' : ''}`}
+                placeholder="e.g., Apartment 1A, Unit 205, etc."
+                maxLength={100}
+                required
+              />
+              {errors.display_name && (
+                <div className="form-error">{errors.display_name}</div>
+              )}
+            </div>
 
-          <div>
-            <label htmlFor="contact_email" className="block text-sm font-medium text-gray-700">
-              Contact Email
-            </label>
-            <input
-              type="email"
-              id="contact_email"
-              value={formData.contact_email}
-              onChange={(e) => handleInputChange('contact_email', e.target.value)}
-              className={`mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${errors.contact_email ? 'border-red-300' : ''}`}
-              placeholder="tenant@example.com"
-            />
-            {errors.contact_email && (
-              <p className="mt-1 text-sm text-red-600">{errors.contact_email}</p>
-            )}
-            <p className="mt-1 text-sm text-gray-500">
-              Optional: Contact email for notifications and reports
-            </p>
-          </div>
+            <div className="form-group">
+              <label className="form-label form-label-optional" htmlFor="contact_email">
+                Contact Email
+              </label>
+              <input
+                type="email"
+                id="contact_email"
+                value={formData.contact_email}
+                onChange={(e) => handleInputChange('contact_email', e.target.value)}
+                className={`form-input ${errors.contact_email ? 'form-group-error' : ''}`}
+                placeholder="tenant@example.com"
+              />
+              {errors.contact_email && (
+                <div className="form-error">{errors.contact_email}</div>
+              )}
+              <div className="form-help">
+                Optional: Contact email for notifications and reports
+              </div>
+            </div>
 
-          <div className="flex items-center">
-            <input
-              id="active"
-              type="checkbox"
-              checked={formData.active}
-              onChange={(e) => handleInputChange('active', e.target.checked)}
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
-            />
-            <label htmlFor="active" className="ml-2 block text-sm text-gray-900">
-              Active apartment
-            </label>
-          </div>
-          <p className="text-sm text-gray-500">
-            Inactive apartments will be excluded from meter reading entry and cost allocation
-          </p>
+            <div className="form-group">
+              <div className="form-check-item">
+                <input
+                  id="active"
+                  type="checkbox"
+                  checked={formData.active}
+                  onChange={(e) => handleInputChange('active', e.target.checked)}
+                  className="form-checkbox"
+                />
+                <label htmlFor="active" className="form-label">
+                  Active apartment
+                </label>
+              </div>
+              <div className="form-help">
+                Inactive apartments will be excluded from meter reading entry and cost allocation
+              </div>
+            </div>
+          </form>
+        </div>
 
-          <div className="flex justify-end space-x-3 pt-4">
-            {onCancel && (
+        <div className="card-footer">
+          <div className="flex flex-col gap-3 tablet-only desktop-only">
+            <div className="flex justify-end gap-3">
+              {onCancel && (
+                <button
+                  type="button"
+                  onClick={onCancel}
+                  className="btn btn-secondary"
+                  disabled={isLoading}
+                >
+                  Cancel
+                </button>
+              )}
+              
               <button
-                type="button"
-                onClick={onCancel}
-                className="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                type="submit"
+                form="apartment-form"
                 disabled={isLoading}
+                className="btn btn-primary"
               >
-                Cancel
+                {isLoading ? (
+                  <LoadingSpinner size="small" />
+                ) : (
+                  isEditing ? 'Update Apartment' : 'Add Apartment'
+                )}
               </button>
-            )}
-            
+            </div>
+          </div>
+
+          {/* Mobile buttons */}
+          <div className="mobile-only flex flex-col gap-2">
             <button
               type="submit"
+              form="apartment-form"
               disabled={isLoading}
-              className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn btn-primary w-full"
             >
               {isLoading ? (
                 <LoadingSpinner size="small" />
@@ -188,8 +217,19 @@ export const ApartmentForm: React.FC<ApartmentFormProps> = ({
                 isEditing ? 'Update Apartment' : 'Add Apartment'
               )}
             </button>
+            
+            {onCancel && (
+              <button
+                type="button"
+                onClick={onCancel}
+                className="btn btn-secondary w-full"
+                disabled={isLoading}
+              >
+                Cancel
+              </button>
+            )}
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );
