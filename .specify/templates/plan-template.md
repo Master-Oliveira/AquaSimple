@@ -31,7 +31,17 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+[Assess planned feature against each principle and gate. MUST document any violation with justification in Complexity Tracking table.]
+
+| Principle | Gate | Pass? | Notes / Violation Justification |
+|-----------|------|-------|---------------------------------|
+| I. Code Quality & Maintainability | Design keeps function complexity ≤10; introduces no unjustified new dependency | [ ] | If dependency added, justify value vs maintenance cost |
+| II. Testing Discipline | Failing tests & acceptance scenarios drafted before implementation | [ ] | List test files to be created |
+| III. Consistent User Experience | UX flows use existing design tokens; error messages follow required pattern | [ ] | List any new tokens needed (must be added to shared config) |
+| IV. Performance & Resource Efficiency | Performance goals & constraints declared (latency/throughput/memory) | [ ] | Provide baseline comparison or mark TODO(PERFORMANCE_BASELINE) |
+| V. Versioning & Change Safety | Public contract changes propose semantic version bump & migration notes | [ ] | Indicate expected version impact (MAJOR/MINOR/PATCH) |
+
+If any box remains unchecked, feature MUST NOT proceed past Phase 0 without explicit maintainer approval & recorded justification.
 
 ## Project Structure
 

@@ -1,0 +1,165 @@
+openapi: 3.0.3
+info:
+  title: Apartment Hot Water Cost Allocation API
+  version: 0.1.0
+paths:
+  /trimesters:
+    post:
+      summary: Create trimester record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTrimester'
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Trimester' } } } }
+        '409': { description: Duplicate trimester }
+    get:
+      summary: List trimester records
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Trimester' } } } } }
+  /trimesters/{id}:
+    get:
+      summary: Get trimester
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Trimester' } } } }
+        '404': { description: Not found }
+    patch:
+      summary: Update trimester costs
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateTrimester' }
+      responses:
+        '200': { description: Updated }
+  /trimesters/{id}/meters:
+    put:
+      summary: Upsert meter readings for all apartments
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MeterReadings' }
+      responses:
+        '200': { description: Stored }
+        '400': { description: Validation error }
+  /trimesters/{id}/allocate:
+    post:
+      summary: Run allocation for trimester
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Allocation created, content: { application/json: { schema: { $ref: '#/components/schemas/AllocationSnapshot' } } } }
+        '409': { description: Missing meter readings }
+  /trimesters/{id}/allocation/{version}:
+    get:
+      summary: Get allocation snapshot version
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+        - in: path
+          name: version
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/AllocationSnapshot' } } } }
+        '404': { description: Not found }
+  /trimesters/{id}/notifications:
+    post:
+      summary: Send notifications for allocation
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+      responses:
+        '202': { description: Send initiated }
+  /allocation/{id}/export:
+    get:
+      summary: Export allocation data (CSV or PDF)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer }
+        - in: query
+          name: format
+          schema: { type: string, enum: [csv, pdf] }
+      responses:
+        '200': { description: Export OK }
+components:
+  schemas:
+    Trimester:
+      type: object
+      properties:
+        id: { type: integer }
+        year: { type: integer }
+        trimester_code: { type: string, enum: [T1, T2, T3] }
+        gas_cost: { type: number }
+        water_heater_cost: { type: number }
+        status: { type: string, enum: [draft, data-collected, allocated] }
+    CreateTrimester:
+      type: object
+      required: [year, trimester_code, gas_cost, water_heater_cost]
+      properties:
+        year: { type: integer }
+        trimester_code: { type: string, enum: [T1, T2, T3] }
+        gas_cost: { type: number, minimum: 0 }
+        water_heater_cost: { type: number, minimum: 0 }
+    UpdateTrimester:
+      type: object
+      properties:
+        gas_cost: { type: number, minimum: 0 }
+        water_heater_cost: { type: number, minimum: 0 }
+    MeterReadings:
+      type: object
+      properties:
+        readings:
+          type: array
+          items:
+            type: object
+            required: [apartment_id, reading_value]
+            properties:
+              apartment_id: { type: integer }
+              reading_value: { type: number, minimum: 0 }
+    AllocationEntry:
+      type: object
+      properties:
+        apartment_id: { type: integer }
+        meter_value: { type: number }
+        percentage: { type: number }
+        allocated_cost: { type: number }
+    AllocationSnapshot:
+      type: object
+      properties:
+        trimester_id: { type: integer }
+        version: { type: integer }
+        run_timestamp: { type: string, format: date-time }
+        entries:
+          type: array
+          items: { $ref: '#/components/schemas/AllocationEntry' }
+        total_gas_cost: { type: number }
+        total_water_heater_cost: { type: number }
+        sum_verification: { type: number }
